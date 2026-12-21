@@ -1,22 +1,23 @@
 class Solution {
 public:
     bool isValid(string s) {
-        stack<char>st;
-        for(char c:s){
-            if(c=='('){
-                st.push(')');
-            }else if (c=='{'){
-                st.push('}');
-            } else if (c=='[') {
-                st.push(']');
-             } 
-            else{
-                if (st.empty()||st.top() != c) {
+        stack<char> st;
+        unordered_map<char, char> pairs = {
+            {')', '('},
+            {']', '['},
+            {'}', '{'}
+        };
+        for (char c : s) {
+            if (c == '(' || c == '[' || c == '{') {
+                st.push(c);
+            } else {
+                if (st.empty() || st.top() != pairs[c]) {
                     return false;
                 }
                 st.pop();
+            }
         }
+
+        return st.empty();
     }
-    return st.empty();
-}
 };
